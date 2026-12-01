@@ -402,6 +402,8 @@ BEGIN
         MENUITEM "创建 NAR(&N)...",              LIST_CREATE_NAR
         MENUITEM "同时创建两者(&B)...",             LIST_CREATE_BOTH
         MENUITEM "创建 zip+txt 更新包(&Z)", LIST_CREATE_ZIPTXT
+        MENUITEM SEPARATOR
+        MENUITEM "收藏(&F)\tCtrl+D",           LIST_FAVORITE
     END
     POPUP "外壳"
     BEGIN
@@ -440,6 +442,8 @@ BEGIN
         MENUITEM "创建 NAR(&N)...",              LIST_CREATE_NAR
         MENUITEM "同时创建两者(&B)...",             LIST_CREATE_BOTH
         MENUITEM "创建 zip+txt 更新包(&Z)", LIST_CREATE_ZIPTXT
+        MENUITEM SEPARATOR
+        MENUITEM "收藏(&F)\tCtrl+D",           LIST_FAVORITE
     END
     POPUP "在线新闻"
     BEGIN
@@ -461,6 +465,8 @@ BEGIN
         MENUITEM "创建 NAR(&N)...",              LIST_CREATE_NAR
         MENUITEM "同时创建两者(&B)...",             LIST_CREATE_BOTH
         MENUITEM "创建 zip+txt 更新包(&Z)", LIST_CREATE_ZIPTXT
+        MENUITEM SEPARATOR
+        MENUITEM "收藏(&F)\tCtrl+D",           LIST_FAVORITE
     END
     POPUP "插件"
     BEGIN
@@ -484,6 +490,8 @@ BEGIN
         MENUITEM "创建 NAR(&N)...",              LIST_CREATE_NAR
         MENUITEM "同时创建两者(&B)...",             LIST_CREATE_BOTH
         MENUITEM "创建 zip+txt 更新包(&Z)", LIST_CREATE_ZIPTXT
+        MENUITEM SEPARATOR
+        MENUITEM "收藏(&F)\tCtrl+D",           LIST_FAVORITE
     END
     POPUP "语言"
     BEGIN
@@ -500,6 +508,8 @@ BEGIN
         MENUITEM "创建 NAR(&N)...",              LIST_CREATE_NAR
         MENUITEM "同时创建两者(&B)...",             LIST_CREATE_BOTH
         MENUITEM "创建 zip+txt 更新包(&Z)", LIST_CREATE_ZIPTXT
+        MENUITEM SEPARATOR
+        MENUITEM "收藏(&F)\tCtrl+D",           LIST_FAVORITE
     END
     POPUP "日历皮肤"
     BEGIN
@@ -516,6 +526,8 @@ BEGIN
         MENUITEM "创建 NAR(&N)...",              LIST_CREATE_NAR
         MENUITEM "同时创建两者(&B)...",             LIST_CREATE_BOTH
         MENUITEM "创建 zip+txt 更新包(&Z)", LIST_CREATE_ZIPTXT
+        MENUITEM SEPARATOR
+        MENUITEM "收藏(&F)\tCtrl+D",           LIST_FAVORITE
     END
     POPUP "日程传感器"
     BEGIN
@@ -532,6 +544,8 @@ BEGIN
         MENUITEM "创建 NAR(&N)...",              LIST_CREATE_NAR
         MENUITEM "同时创建两者(&B)...",             LIST_CREATE_BOTH
         MENUITEM "创建 zip+txt 更新包(&Z)", LIST_CREATE_ZIPTXT
+        MENUITEM SEPARATOR
+        MENUITEM "收藏(&F)\tCtrl+D",           LIST_FAVORITE
     END
 END
 
@@ -1133,7 +1147,7 @@ BEGIN
                     10,120,214,10
 END
 
-IDD_LISTDIALOG DIALOGEX 0, 0, 210, 192
+IDD_LISTDIALOG DIALOGEX 0, 0, 266, 192
 STYLE DS_NOIDLEMSG | DS_CENTER | WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_POPUP | 
     WS_CAPTION | WS_SYSMENU | WS_THICKFRAME
 CAPTION "资源管理器"
@@ -1142,11 +1156,13 @@ FONT 9, "MS Shell Dlg", 0, 0, 0x1
 BEGIN
     CONTROL         "List2",IDC_DLIST,"SysListView32",LVS_REPORT | 
                     LVS_SHOWSELALWAYS | LVS_NOLABELWRAP | WS_BORDER | 
-                    WS_TABSTOP,0,0,210,172,WS_EX_CLIENTEDGE
-    DEFPUSHBUTTON   "执行(&X)",IDOK,138,174,69,14
-    PUSHBUTTON      "关闭(&C)",IDCANCEL,94,174,40,14
+                    WS_TABSTOP,0,0,266,172,WS_EX_CLIENTEDGE
+    DEFPUSHBUTTON   "执行(&X)",IDOK,194,174,69,14
+    PUSHBUTTON      "关闭(&C)",IDCANCEL,150,174,40,14
     CONTROL         "Progress1",IDC_CACHE_PROGRESS,"msctls_progress32",
-                    PBS_SMOOTH | WS_BORDER,3,176,86,12
+                    PBS_SMOOTH | WS_BORDER,55,176,90,12
+    CONTROL         "仅限",IDC_LIST_FAVORITE_ONLY,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,3,175,48,14
 END
 
 IDD_PV_RESIZE DIALOG DISCARDABLE  0, 0, 216, 132
@@ -1593,6 +1609,9 @@ BEGIN
     CONTROL         "向人格发送音乐播放事件",
                     IDC_CHECK_NOTIFY_MUSICPLAY,"Button",BS_AUTOCHECKBOX | 
                     WS_TABSTOP,4,98,227,10
+    CONTROL         "启动时将人格显示在其他窗口后面",
+                    IDC_BOOTBACKGROUND,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,
+                    4,112,227,10
 END
 
 IDD_GHOSTEXT DIALOG DISCARDABLE  0, 0, 235, 335
@@ -2011,7 +2030,7 @@ END
 //
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 2,9,39,14
+ FILEVERSION 2,9,41,15
  PRODUCTVERSION 2,8,0,0
  FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
@@ -2030,7 +2049,7 @@ BEGIN
             VALUE "Comments", " \0"
             VALUE "CompanyName", "D-EXCLAMATION / SSP BUGTRAQ\0"
             VALUE "FileDescription", "Language Resource DLL\0"
-            VALUE "FileVersion", "2, 9, 39, 14\0"
+            VALUE "FileVersion", "2, 9, 41, 15\0"
             VALUE "InternalName", "ssp\0"
             VALUE "LegalCopyright", "(C) D-EXCLAMATION / SSP BUGTRAQ\0"
             VALUE "LegalTrademarks", " \0"
