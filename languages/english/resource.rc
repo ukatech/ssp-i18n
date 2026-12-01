@@ -402,6 +402,8 @@ BEGIN
         MENUITEM "Create &NAR...",              LIST_CREATE_NAR
         MENUITEM "Create &both...",             LIST_CREATE_BOTH
         MENUITEM "Create &zip+txt update package", LIST_CREATE_ZIPTXT
+        MENUITEM SEPARATOR
+        MENUITEM "&Favorite\tCtrl+D",           LIST_FAVORITE
     END
     POPUP "Shell"
     BEGIN
@@ -440,6 +442,8 @@ BEGIN
         MENUITEM "Create &NAR...",              LIST_CREATE_NAR
         MENUITEM "Create &both...",             LIST_CREATE_BOTH
         MENUITEM "Create &zip+txt update package", LIST_CREATE_ZIPTXT
+        MENUITEM SEPARATOR
+        MENUITEM "&Favorite\tCtrl+D",           LIST_FAVORITE
     END
     POPUP "Headline"
     BEGIN
@@ -461,6 +465,8 @@ BEGIN
         MENUITEM "Create &NAR...",              LIST_CREATE_NAR
         MENUITEM "Create &both...",             LIST_CREATE_BOTH
         MENUITEM "Create &zip+txt update package", LIST_CREATE_ZIPTXT
+        MENUITEM SEPARATOR
+        MENUITEM "&Favorite\tCtrl+D",           LIST_FAVORITE
     END
     POPUP "Plugin"
     BEGIN
@@ -484,6 +490,8 @@ BEGIN
         MENUITEM "Create &NAR...",              LIST_CREATE_NAR
         MENUITEM "Create &both...",             LIST_CREATE_BOTH
         MENUITEM "Create &zip+txt update package", LIST_CREATE_ZIPTXT
+        MENUITEM SEPARATOR
+        MENUITEM "&Favorite\tCtrl+D",           LIST_FAVORITE
     END
     POPUP "Language"
     BEGIN
@@ -500,6 +508,8 @@ BEGIN
         MENUITEM "Create &NAR...",              LIST_CREATE_NAR
         MENUITEM "Create &both...",             LIST_CREATE_BOTH
         MENUITEM "Create &zip+txt update package", LIST_CREATE_ZIPTXT
+        MENUITEM SEPARATOR
+        MENUITEM "&Favorite\tCtrl+D",           LIST_FAVORITE
     END
     POPUP "Calendar Skin"
     BEGIN
@@ -516,6 +526,8 @@ BEGIN
         MENUITEM "Create &NAR...",              LIST_CREATE_NAR
         MENUITEM "Create &both...",             LIST_CREATE_BOTH
         MENUITEM "Create &zip+txt update package", LIST_CREATE_ZIPTXT
+        MENUITEM SEPARATOR
+        MENUITEM "&Favorite\tCtrl+D",           LIST_FAVORITE
     END
     POPUP "Schedule Sensor"
     BEGIN
@@ -532,6 +544,8 @@ BEGIN
         MENUITEM "Create &NAR...",              LIST_CREATE_NAR
         MENUITEM "Create &both...",             LIST_CREATE_BOTH
         MENUITEM "Create &zip+txt update package", LIST_CREATE_ZIPTXT
+        MENUITEM SEPARATOR
+        MENUITEM "&Favorite\tCtrl+D",           LIST_FAVORITE
     END
 END
 
@@ -1133,7 +1147,7 @@ BEGIN
                     10,120,214,10
 END
 
-IDD_LISTDIALOG DIALOGEX 0, 0, 210, 192
+IDD_LISTDIALOG DIALOGEX 0, 0, 266, 192
 STYLE DS_NOIDLEMSG | DS_CENTER | WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_POPUP | 
     WS_CAPTION | WS_SYSMENU | WS_THICKFRAME
 CAPTION "Explorer"
@@ -1142,11 +1156,13 @@ FONT 9, "MS Shell Dlg", 0, 0, 0x1
 BEGIN
     CONTROL         "List2",IDC_DLIST,"SysListView32",LVS_REPORT | 
                     LVS_SHOWSELALWAYS | LVS_NOLABELWRAP | WS_BORDER | 
-                    WS_TABSTOP,0,0,210,172,WS_EX_CLIENTEDGE
-    DEFPUSHBUTTON   "E&xecute",IDOK,138,174,69,14
-    PUSHBUTTON      "&Close",IDCANCEL,94,174,40,14
+                    WS_TABSTOP,0,0,266,172,WS_EX_CLIENTEDGE
+    DEFPUSHBUTTON   "E&xecute",IDOK,194,174,69,14
+    PUSHBUTTON      "&Close",IDCANCEL,150,174,40,14
     CONTROL         "Progress1",IDC_CACHE_PROGRESS,"msctls_progress32",
-                    PBS_SMOOTH | WS_BORDER,3,176,86,12
+                    PBS_SMOOTH | WS_BORDER,55,176,90,12
+    CONTROL         " only",IDC_LIST_FAVORITE_ONLY,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,3,175,48,14
 END
 
 IDD_PV_RESIZE DIALOG DISCARDABLE  0, 0, 216, 132
@@ -1393,19 +1409,20 @@ BEGIN
                     WS_TABSTOP,4,23,40,10
     CONTROL         "IPv6",IDC_SSTPPORT_IPV6,"Button",BS_AUTOCHECKBOX | 
                     WS_TABSTOP,55,23,40,10
-    LTEXT           "Uncheck both to disable this port.",IDC_STATIC,4,36,223,8
+    LTEXT           "Uncheck both to disable this port.",IDC_STATIC,4,36,223,
+                    8
     GROUPBOX        "Accept connections from",IDC_STATIC,4,52,223,142
     CONTROL         "Local (this PC only)",IDC_SSTPPORT_LOCAL,"Button",
                     BS_AUTORADIOBUTTON | WS_GROUP | WS_TABSTOP,10,65,209,10
     CONTROL         "Global (allow all)",IDC_SSTPPORT_GLOBAL,"Button",
                     BS_AUTORADIOBUTTON,10,79,209,10
-    CONTROL         "Custom",IDC_SSTPPORT_CUSTOM,"Button",
-                    BS_AUTORADIOBUTTON,10,93,209,10
+    CONTROL         "Custom",IDC_SSTPPORT_CUSTOM,"Button",BS_AUTORADIOBUTTON,
+                    10,93,209,10
     EDITTEXT        IDC_SSTPPORT_ADDR,10,108,209,14,ES_AUTOHSCROLL
     LTEXT           "Separate multiple addresses with commas.\nRanges such as 192.168.192.0/24 (CIDR) are also accepted.",
                     IDC_STATIC,10,125,209,16
-    LTEXT           "Networks of this PC (copy and paste):",
-                    IDC_STATIC,10,148,209,8
+    LTEXT           "Networks of this PC (copy and paste):",IDC_STATIC,10,
+                    148,209,8
     EDITTEXT        IDC_SSTPPORT_LOCALNET,10,160,209,26,ES_MULTILINE | 
                     ES_AUTOVSCROLL | ES_READONLY | WS_VSCROLL
     DEFPUSHBUTTON   "OK",IDOK,123,200,50,14
@@ -1593,6 +1610,9 @@ BEGIN
     CONTROL         "Send music playback events to ghost",
                     IDC_CHECK_NOTIFY_MUSICPLAY,"Button",BS_AUTOCHECKBOX | 
                     WS_TABSTOP,4,98,227,10
+    CONTROL         "Show ghosts behind other windows at startup",
+                    IDC_BOOTBACKGROUND,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,
+                    4,112,227,10
 END
 
 IDD_GHOSTEXT DIALOG DISCARDABLE  0, 0, 235, 335
@@ -2011,7 +2031,7 @@ END
 //
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 2,9,39,14
+ FILEVERSION 2,9,41,15
  PRODUCTVERSION 2,8,0,0
  FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
@@ -2030,7 +2050,7 @@ BEGIN
             VALUE "Comments", " \0"
             VALUE "CompanyName", "D-EXCLAMATION / SSP BUGTRAQ\0"
             VALUE "FileDescription", "Language Resource DLL\0"
-            VALUE "FileVersion", "2, 9, 39, 14\0"
+            VALUE "FileVersion", "2, 9, 41, 15\0"
             VALUE "InternalName", "ssp\0"
             VALUE "LegalCopyright", "(C) D-EXCLAMATION / SSP BUGTRAQ\0"
             VALUE "LegalTrademarks", " \0"

@@ -403,6 +403,8 @@ BEGIN
         MENUITEM "NAR作成...(&A)",              LIST_CREATE_NAR
         MENUITEM "更新/NAR両方作成(&B)",        LIST_CREATE_BOTH
         MENUITEM "&Zip+Txt更新ファイル作成",    LIST_CREATE_ZIPTXT
+        MENUITEM SEPARATOR
+        MENUITEM "お気に入り(&F)\tCtrl+D",      LIST_FAVORITE
     END
     POPUP "Shell"
     BEGIN
@@ -441,6 +443,8 @@ BEGIN
         MENUITEM "NAR作成...(&A)",              LIST_CREATE_NAR
         MENUITEM "更新/NAR両方作成(&B)",        LIST_CREATE_BOTH
         MENUITEM "&Zip+Txt更新ファイル作成",    LIST_CREATE_ZIPTXT
+        MENUITEM SEPARATOR
+        MENUITEM "お気に入り(&F)\tCtrl+D",      LIST_FAVORITE
     END
     POPUP "Headline"
     BEGIN
@@ -462,6 +466,8 @@ BEGIN
         MENUITEM "NAR作成...(&A)",              LIST_CREATE_NAR
         MENUITEM "更新/NAR両方作成(&B)",        LIST_CREATE_BOTH
         MENUITEM "&Zip+Txt更新ファイル作成",    LIST_CREATE_ZIPTXT
+        MENUITEM SEPARATOR
+        MENUITEM "お気に入り(&F)\tCtrl+D",      LIST_FAVORITE
     END
     POPUP "Plugin"
     BEGIN
@@ -485,6 +491,8 @@ BEGIN
         MENUITEM "NAR作成...(&A)",              LIST_CREATE_NAR
         MENUITEM "更新/NAR両方作成(&B)",        LIST_CREATE_BOTH
         MENUITEM "&Zip+Txt更新ファイル作成",    LIST_CREATE_ZIPTXT
+        MENUITEM SEPARATOR
+        MENUITEM "お気に入り(&F)\tCtrl+D",      LIST_FAVORITE
     END
     POPUP "Language"
     BEGIN
@@ -501,6 +509,8 @@ BEGIN
         MENUITEM "NAR作成...(&A)",              LIST_CREATE_NAR
         MENUITEM "更新/NAR両方作成(&B)",        LIST_CREATE_BOTH
         MENUITEM "&Zip+Txt更新ファイル作成",    LIST_CREATE_ZIPTXT
+        MENUITEM SEPARATOR
+        MENUITEM "お気に入り(&F)\tCtrl+D",      LIST_FAVORITE
     END
     POPUP "Calendar Skin"
     BEGIN
@@ -517,6 +527,8 @@ BEGIN
         MENUITEM "NAR作成...(&A)",              LIST_CREATE_NAR
         MENUITEM "更新/NAR両方作成(&B)",        LIST_CREATE_BOTH
         MENUITEM "&Zip+Txt更新ファイル作成",    LIST_CREATE_ZIPTXT
+        MENUITEM SEPARATOR
+        MENUITEM "お気に入り(&F)\tCtrl+D",      LIST_FAVORITE
     END
     POPUP "Schedule Sensor"
     BEGIN
@@ -533,6 +545,8 @@ BEGIN
         MENUITEM "NAR作成...(&A)",              LIST_CREATE_NAR
         MENUITEM "更新/NAR両方作成(&B)",        LIST_CREATE_BOTH
         MENUITEM "&Zip+Txt更新ファイル作成",    LIST_CREATE_ZIPTXT
+        MENUITEM SEPARATOR
+        MENUITEM "お気に入り(&F)\tCtrl+D",      LIST_FAVORITE
     END
 END
 
@@ -1190,7 +1204,7 @@ BEGIN
                     IDC_STATIC,10,120,214,10
 END
 
-IDD_LISTDIALOG DIALOGEX 0, 0, 210, 192
+IDD_LISTDIALOG DIALOGEX 0, 0, 266, 192
 STYLE DS_NOIDLEMSG | DS_CENTER | WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_POPUP | 
     WS_CAPTION | WS_SYSMENU | WS_THICKFRAME
 CAPTION "エクスプローラ"
@@ -1199,11 +1213,13 @@ FONT 9, "ＭＳ Ｐゴシック", 0, 0, 0x1
 BEGIN
     CONTROL         "List2",IDC_DLIST,"SysListView32",LVS_REPORT | 
                     LVS_SHOWSELALWAYS | LVS_NOLABELWRAP | WS_BORDER | 
-                    WS_TABSTOP,0,0,210,172,WS_EX_CLIENTEDGE
-    DEFPUSHBUTTON   "実行(&X)",IDOK,138,174,69,14
-    PUSHBUTTON      "閉じる(&C)",IDCANCEL,94,174,40,14
+                    WS_TABSTOP,0,0,266,172,WS_EX_CLIENTEDGE
+    DEFPUSHBUTTON   "実行(&X)",IDOK,194,174,69,14
+    PUSHBUTTON      "閉じる(&C)",IDCANCEL,150,174,40,14
     CONTROL         "Progress1",IDC_CACHE_PROGRESS,"msctls_progress32",
-                    PBS_SMOOTH | WS_BORDER,3,176,86,12
+                    PBS_SMOOTH | WS_BORDER,55,176,90,12
+    CONTROL         "のみ",IDC_LIST_FAVORITE_ONLY,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,3,175,48,14
 END
 
 IDD_STDINPUT DIALOG DISCARDABLE  0, 0, 187, 65
@@ -1753,6 +1769,9 @@ BEGIN
     CONTROL         "音楽再生情報をゴーストに通知する",
                     IDC_CHECK_NOTIFY_MUSICPLAY,"Button",BS_AUTOCHECKBOX | 
                     WS_TABSTOP,4,98,227,10
+    CONTROL         "起動時にゴーストを他のウインドウの後ろに出す",
+                    IDC_BOOTBACKGROUND,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,
+                    4,112,227,10
 END
 
 IDD_POPACCOUNT DIALOG DISCARDABLE  0, 0, 319, 276
@@ -2244,7 +2263,7 @@ END
 //
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 2,9,39,3000
+ FILEVERSION 2,9,41,3000
  PRODUCTVERSION 2,7,0,0
  FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
@@ -2263,7 +2282,7 @@ BEGIN
             VALUE "Comments", " \0"
             VALUE "CompanyName", "D-EXCLAMATION / SSP BUGTRAQ\0"
             VALUE "FileDescription", "SSP\0"
-            VALUE "FileVersion", "2, 9, 39, 3000\0"
+            VALUE "FileVersion", "2, 9, 41, 3000\0"
             VALUE "InternalName", "ssp\0"
             VALUE "LegalCopyright", "(C) D-EXCLAMATION / SSP BUGTRAQ\0"
             VALUE "LegalTrademarks", " \0"

@@ -468,6 +468,7 @@
 #define IDC_VW_POS                      1402
 #define IDC_SCALING_BUTTON              1403
 #define IDC_CACHE_PROGRESS              1404
+#define IDC_LIST_FAVORITE_ONLY          1507
 #define IDC_UPDATE_RESULT               1405
 #define IDC_SAVESHARE_ENABLE            1406
 #define IDC_SAVESHARE_PATH              1407
@@ -552,6 +553,7 @@
 #define IDC_SSTPPORT_CUSTOM             1503
 #define IDC_SSTPPORT_ADDR               1504
 #define IDC_SSTPPORT_LOCALNET           1505
+#define IDC_BOOTBACKGROUND              1506
 #define IDC_AV_PW_RADIO_INPUT           1478
 #define IDC_AV_PW_RADIO_GENERATE        1479
 #define IDC_AV_PW_CHK_LOWER             1480
@@ -663,6 +665,7 @@
 #define LIST_CREATE_SHORTCUT_BOOTUP     5100
 #define LIST_TYPE_CALENDAR_SKIN         5101
 #define LIST_TYPE_SCHEDULE_SENSOR       5102
+#define LIST_FAVORITE                   5164
 #define SAKURA_CALENDAR_MENU_DELETEFROMHERE 5103
 #define SAKURA_CALENDAR_MENU_TODAY      5104
 #define SAKURA_MENU_SCALING_CALENDAR_FREE 5105
