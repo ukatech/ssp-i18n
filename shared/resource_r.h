@@ -40,6 +40,7 @@
 #define IDD_NOGHOST                     164
 #define IDD_DICTATION                   165
 #define IDD_DICTATIONSETTING            167
+#define IDD_ADVANCED                    172
 #define IDD_SAVESHARE                   173
 #define IDD_GHOSTTERMS                  175
 #define IDD_DEVSERIKODUMP               176
@@ -417,12 +418,14 @@
 #define IDC_TTS_SPEED                   1396
 #define IDC_TTS_LEVEL                   1397
 #define IDC_SCALING_BUTTON              1403
-#define IDC_CACHE_PROGRESS              1404
 #define IDC_LIST_FAVORITE_ONLY          1507
+#define IDC_LIST_FILTER                 1508
 #define IDC_SAVESHARE_ENABLE            1406
 #define IDC_SAVESHARE_PATH              1407
 #define IDC_SAVESHARE_BROWSE            1408
 #define IDC_SAVESHARE_DISP              1412
+#define IDC_ADVANCED_LIST               1509
+#define IDC_ADVANCED_WARNING            1510
 #define IDC_POP_MAILER_BROWSE           1415
 #define IDC_POP_MAILER_ARG              1416
 #define IDC_TTS_VOICE_1                 1417
@@ -531,7 +534,6 @@
 #define LIST_ENABLE                     5018
 #define LIST_EXEC                       5019
 #define LIST_FIND                       5020
-#define LIST_FIND_NEXT                  5021
 #define LIST_OPEN                       5022
 #define LIST_PROP_AUTOCLOSE             5023
 #define LIST_RELOAD                     5024

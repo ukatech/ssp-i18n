@@ -59,6 +59,13 @@ info.gcsakura.deny,robots.txtかinstall.txtで登録を拒否されました。
 info.gcsakura.nohomeurl,homeurlが見つかりません。更新非対応ゴーストは登録できません。
 info.gcsakura.nocraftman,craftman/craftmanw/craftmanurlのいずれかが見つかりません。作者情報の不完全なゴーストは登録できません。
 info.gcsakura.disconnect,GCさくらに接続できませんでした。
+info.gcsakura.registered,ゴーストキャプターさくらに登録しました。
+info.gcsakura.invalid,ゴーストの名前またはURLの形式が正しくないため、登録できません。
+info.gcsakura.invalidghost,更新ファイルにghost/master以下のファイルがありません。ゴーストの更新先ではないため登録できません。
+info.gcsakura.blacklist,このゴーストは登録できません。
+info.gcsakura.notfound,更新ファイルまたはdescript.txtを取得できませんでした。しばらくしてからやり直してください。
+info.gcsakura.unauthorized,GCさくらのAPIキーが無効です。SSPを最新版へ更新してください。
+info.gcsakura.servererror,GCさくら側で登録を処理できませんでした。しばらくしてからやり直してください。
 
 info.archivepassword.first,このアーカイブ/NARはパスワードで保護されています。\nパスワードを入力してください。
 info.archivepassword.retry,パスワードが違います。\n正しいパスワードを入力してください。
@@ -104,6 +111,8 @@ resource.setting.sstp.close,バルーンが閉じた時に一緒に閉じる,起
 resource.setting.update,標準(他処理系互換),厳格(SSPの標準設定),修復モード(全ファイルチェック)
 resource.aboutghost.select,ゴースト情報...,シェル情報...,バルーン情報...
 resource.explorer.select,ゴースト,シェル,バルーン,ヘッドライン,プラグイン
+resource.explorer.prevboot,前回起動
+resource.explorer.nonfavorite,♥以外
 
 resource.setting.ghostcloseduration,ゴーストを閉じるまでの時間
 resource.setting.title,SSP:設定

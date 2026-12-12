@@ -467,13 +467,15 @@
 #define IDC_VW_FRAME                    1401
 #define IDC_VW_POS                      1402
 #define IDC_SCALING_BUTTON              1403
-#define IDC_CACHE_PROGRESS              1404
 #define IDC_LIST_FAVORITE_ONLY          1507
+#define IDC_LIST_FILTER                 1508
 #define IDC_UPDATE_RESULT               1405
 #define IDC_SAVESHARE_ENABLE            1406
 #define IDC_SAVESHARE_PATH              1407
 #define IDC_SAVESHARE_BROWSE            1408
 #define IDC_SAVESHARE_DISP              1412
+#define IDC_ADVANCED_LIST               1509
+#define IDC_ADVANCED_WARNING            1510
 #define IDC_POP_MAILER_BROWSE           1415
 #define IDC_POP_MAILER_ARG              1416
 #define IDC_TTS_VOICE_1                 1417
@@ -586,7 +588,6 @@
 #define LIST_ENABLE                     5018
 #define LIST_EXEC                       5019
 #define LIST_FIND                       5020
-#define LIST_FIND_NEXT                  5021
 #define LIST_OPEN                       5022
 #define LIST_PROP_AUTOCLOSE             5023
 #define LIST_RELOAD                     5024

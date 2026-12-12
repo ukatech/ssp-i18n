@@ -362,7 +362,7 @@ BEGIN
         MENUITEM SEPARATOR
         MENUITEM "スクリーンショット...",       CONTAINER_MENU_SCREENSHOT
         MENUITEM SEPARATOR
-        MENUITEM "閉じる(&C)\tCtrl+W",          CONTAINER_MENU_CLOSE
+        MENUITEM "閉じる(&C)",                  CONTAINER_MENU_CLOSE
     END
 END
 
@@ -605,8 +605,7 @@ BEGIN
         MENUITEM "コピー(&C)\tCtrl+C",          LIST_COPY
         MENUITEM "すべて選択(&A)\tCtrl+A",      LIST_SELECTALL
         MENUITEM SEPARATOR
-        MENUITEM "検索(&F)...\tCtrl+F",         LIST_FIND
-        MENUITEM "次を検索(&N)\tF3",            LIST_FIND_NEXT
+        MENUITEM "検索(&F)\tCtrl+F",            LIST_FIND
     END
     POPUP "種類(&T)"
     BEGIN
@@ -1214,10 +1213,9 @@ BEGIN
     CONTROL         "List2",IDC_DLIST,"SysListView32",LVS_REPORT | 
                     LVS_SHOWSELALWAYS | LVS_NOLABELWRAP | WS_BORDER | 
                     WS_TABSTOP,0,0,266,172,WS_EX_CLIENTEDGE
+    EDITTEXT        IDC_LIST_FILTER,55,174,91,14,ES_AUTOHSCROLL
     DEFPUSHBUTTON   "実行(&X)",IDOK,194,174,69,14
     PUSHBUTTON      "閉じる(&C)",IDCANCEL,150,174,40,14
-    CONTROL         "Progress1",IDC_CACHE_PROGRESS,"msctls_progress32",
-                    PBS_SMOOTH | WS_BORDER,55,176,90,12
     CONTROL         "のみ",IDC_LIST_FAVORITE_ONLY,"Button",BS_AUTOCHECKBOX | 
                     WS_TABSTOP,3,175,48,14
 END
@@ -2111,6 +2109,11 @@ STYLE WS_CHILD | WS_CAPTION | WS_SYSMENU
 CAPTION "詳細設定 : 実験的機能を含む拡張設定"
 FONT 9, "ＭＳ Ｐゴシック"
 BEGIN
+    CONTROL         "List1",IDC_ADVANCED_LIST,"SysListView32",LVS_REPORT | 
+                    LVS_SINGLESEL | LVS_SHOWSELALWAYS | LVS_NOSORTHEADER | 
+                    WS_TABSTOP,4,4,227,290,WS_EX_CLIENTEDGE
+    LTEXT           "警告:\n何をしているか分からない場合は、これらの設定を変更しないでください。",
+                    IDC_ADVANCED_WARNING,4,298,227,33
 END
 
 IDD_SAVESHARE DIALOG DISCARDABLE  0, 0, 235, 335
@@ -2263,7 +2266,7 @@ END
 //
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 2,9,41,3000
+ FILEVERSION 2,9,47,3000
  PRODUCTVERSION 2,7,0,0
  FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
@@ -2282,7 +2285,7 @@ BEGIN
             VALUE "Comments", " \0"
             VALUE "CompanyName", "D-EXCLAMATION / SSP BUGTRAQ\0"
             VALUE "FileDescription", "SSP\0"
-            VALUE "FileVersion", "2, 9, 41, 3000\0"
+            VALUE "FileVersion", "2, 9, 47, 3000\0"
             VALUE "InternalName", "ssp\0"
             VALUE "LegalCopyright", "(C) D-EXCLAMATION / SSP BUGTRAQ\0"
             VALUE "LegalTrademarks", " \0"

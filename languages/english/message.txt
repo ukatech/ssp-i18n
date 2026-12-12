@@ -59,6 +59,13 @@ info.gcsakura.deny,Registration denied because of install.txt or robots.txt conf
 info.gcsakura.nohomeurl,Required "homeurl" entry not found. Can't register a non-updatable ghost.
 info.gcsakura.nocraftman,The craftman, craftmanw, or craftmanurl entry was not found. Can't register a ghost that has incomplete creator information.
 info.gcsakura.disconnect,Can't connect to Ghost Captor Sakura server.
+info.gcsakura.registered,Registered to Ghost Captor Sakura.
+info.gcsakura.invalid,Can't register because the ghost name or URL is in an invalid format.
+info.gcsakura.invalidghost,Can't register because the update file has no files under ghost/master (this is not a ghost's update location).
+info.gcsakura.blacklist,This ghost can't be registered.
+info.gcsakura.notfound,Couldn't fetch the update file or descript.txt. Please try again later.
+info.gcsakura.unauthorized,The Ghost Captor Sakura API key was rejected. Please update SSP to the latest version.
+info.gcsakura.servererror,Ghost Captor Sakura couldn't process the registration. Please try again later.
 
 info.archivepassword.first,This archive/NAR is password protected.\nPlease input the password.
 info.archivepassword.retry,Incorrect password.\nPlease input the correct password.
@@ -104,6 +111,8 @@ resource.setting.sstp.close,Close when balloon disappears,Leave,Set close timer.
 resource.setting.update,Compatible with other clients,Strict (SSP default),Restore mode (check all files)
 resource.aboutghost.select,Ghost information...,Shell information...,Balloon information...
 resource.explorer.select,Ghost,Shell,Balloon,Headline,Plugin
+resource.explorer.prevboot,Previously running
+resource.explorer.nonfavorite,Non-favorites
 
 resource.setting.ghostcloseduration,Time until ghost closes
 resource.setting.title,SSP: Configuration
