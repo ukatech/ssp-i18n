@@ -361,7 +361,7 @@ BEGIN
         MENUITEM SEPARATOR
         MENUITEM "螢幕擷取...",               CONTAINER_MENU_SCREENSHOT
         MENUITEM SEPARATOR
-        MENUITEM "關閉(&C)\tCtrl+W",              CONTAINER_MENU_CLOSE
+        MENUITEM "關閉(&C)",                      CONTAINER_MENU_CLOSE
     END
 END
 
@@ -604,8 +604,7 @@ BEGIN
         MENUITEM "複製(&C)\tCtrl+C",               LIST_COPY
         MENUITEM "全選(&A)\tCtrl+A",         LIST_SELECTALL
         MENUITEM SEPARATOR
-        MENUITEM "尋找(&F)...\tCtrl+F",            LIST_FIND
-        MENUITEM "找下一個(&N)\tF3",              LIST_FIND_NEXT
+        MENUITEM "尋找(&F)\tCtrl+F",            LIST_FIND
     END
     POPUP "類型(&T)"
     BEGIN
@@ -1157,10 +1156,9 @@ BEGIN
     CONTROL         "List2",IDC_DLIST,"SysListView32",LVS_REPORT | 
                     LVS_SHOWSELALWAYS | LVS_NOLABELWRAP | WS_BORDER | 
                     WS_TABSTOP,0,0,266,172,WS_EX_CLIENTEDGE
+    EDITTEXT        IDC_LIST_FILTER,55,174,91,14,ES_AUTOHSCROLL
     DEFPUSHBUTTON   "執行(&X)",IDOK,194,174,69,14
     PUSHBUTTON      "關閉(&C)",IDCANCEL,150,174,40,14
-    CONTROL         "Progress1",IDC_CACHE_PROGRESS,"msctls_progress32",
-                    PBS_SMOOTH | WS_BORDER,55,176,90,12
     CONTROL         "僅限",IDC_LIST_FAVORITE_ONLY,"Button",BS_AUTOCHECKBOX | 
                     WS_TABSTOP,3,175,48,14
 END
@@ -1878,6 +1876,18 @@ BEGIN
     LTEXT           "2013/4/27 22:32:39",IDC_TIMEMACHINE_SYSTEM,65,43,126,8
 END
 
+IDD_ADVANCED DIALOG DISCARDABLE  0, 0, 235, 335
+STYLE WS_CHILD | WS_CAPTION | WS_SYSMENU
+CAPTION "進階設定：包含實驗性功能的擴充設定"
+FONT 9, "MS Shell Dlg"
+BEGIN
+    CONTROL         "List1",IDC_ADVANCED_LIST,"SysListView32",LVS_REPORT | 
+                    LVS_SINGLESEL | LVS_SHOWSELALWAYS | LVS_NOSORTHEADER | 
+                    WS_TABSTOP,4,4,227,290,WS_EX_CLIENTEDGE
+    LTEXT           "警告：\n如果不確定自己在做什麼，請勿變更這些設定。",
+                    IDC_ADVANCED_WARNING,4,298,227,33
+END
+
 IDD_SAVESHARE DIALOG DISCARDABLE  0, 0, 235, 335
 STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "存檔：共用存檔設定"
@@ -2030,7 +2040,7 @@ END
 //
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 2,9,41,15
+ FILEVERSION 2,9,47,16
  PRODUCTVERSION 2,8,0,0
  FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
@@ -2049,7 +2059,7 @@ BEGIN
             VALUE "Comments", " \0"
             VALUE "CompanyName", "D-EXCLAMATION / SSP BUGTRAQ\0"
             VALUE "FileDescription", "Language Resource DLL\0"
-            VALUE "FileVersion", "2, 9, 41, 15\0"
+            VALUE "FileVersion", "2, 9, 47, 16\0"
             VALUE "InternalName", "ssp\0"
             VALUE "LegalCopyright", "(C) D-EXCLAMATION / SSP BUGTRAQ\0"
             VALUE "LegalTrademarks", " \0"

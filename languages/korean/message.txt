@@ -59,6 +59,13 @@ info.gcsakura.deny,robots.txt 또는 install.txt 설정 때문에 등록이 거�
 info.gcsakura.nohomeurl,필수 항목인 homeurl을 찾을 수 없습니다. 업데이트를 지원하지 않는 고스트는 등록할 수 없습니다.
 info.gcsakura.nocraftman,craftman, craftmanw, craftmanurl 중 하나가 없습니다. 제작자 정보가 불완전한 고스트는 등록할 수 없습니다.
 info.gcsakura.disconnect,Ghost Captor Sakura에 연결할 수 없습니다.
+info.gcsakura.registered,Ghost Captor Sakura에 등록했습니다.
+info.gcsakura.invalid,고스트 이름 또는 URL의 형식이 올바르지 않아 등록할 수 없습니다.
+info.gcsakura.invalidghost,업데이트 파일에 ghost/master 아래의 파일이 없어 등록할 수 없습니다(고스트의 업데이트 위치가 아닙니다).
+info.gcsakura.blacklist,이 고스트는 등록할 수 없습니다.
+info.gcsakura.notfound,업데이트 파일 또는 descript.txt를 가져오지 못했습니다. 잠시 후 다시 시도해 주세요.
+info.gcsakura.unauthorized,Ghost Captor Sakura의 API 키가 거부되었습니다. SSP를 최신 버전으로 업데이트해 주세요.
+info.gcsakura.servererror,Ghost Captor Sakura에서 등록을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요.
 
 info.archivepassword.first,이 압축 파일/NAR에는 비밀번호가 설정되어 있습니다.\n비밀번호를 입력하십시오.
 info.archivepassword.retry,비밀번호가 틀렸습니다.\n올바른 비밀번호를 입력하세요.
@@ -104,6 +111,8 @@ resource.setting.sstp.close,말풍선을 닫을 때 한꺼번에 종료함,계�
 resource.setting.update,표준 (다른 클라이언트와 호환),엄격 (SSP 기본값),복구 모드 (모든 파일 확인)
 resource.aboutghost.select,고스트 정보...,쉘 정보...,말풍선 정보...
 resource.explorer.select,고스트,쉘,말풍선,헤드라인,플러그인
+resource.explorer.prevboot,이전 실행
+resource.explorer.nonfavorite,즐겨찾기 제외
 
 resource.setting.ghostcloseduration,고스트를 닫을 때까지의 시간
 resource.setting.title,SSP: 설정

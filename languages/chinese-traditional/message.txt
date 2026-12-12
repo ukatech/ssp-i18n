@@ -59,6 +59,13 @@ info.gcsakura.deny,由於 install.txt 或 robots.txt 的設定，登錄被拒絕
 info.gcsakura.nohomeurl,找不到必要的「homeurl」項目。無法登錄不能更新的人格。
 info.gcsakura.nocraftman,找不到 craftman、craftmanw 或 craftmanurl 項目。無法登錄作者資訊不完整的人格。
 info.gcsakura.disconnect,無法連線到 Ghost Captor Sakura 伺服器。
+info.gcsakura.registered,已登錄到 Ghost Captor Sakura。
+info.gcsakura.invalid,人格名稱或 URL 的格式無效，無法登錄。
+info.gcsakura.invalidghost,更新檔案中沒有 ghost/master 底下的檔案（這不是人格的更新位置），無法登錄。
+info.gcsakura.blacklist,無法登錄此人格。
+info.gcsakura.notfound,無法取得更新檔案或 descript.txt。請稍後再試。
+info.gcsakura.unauthorized,Ghost Captor Sakura 的 API 金鑰遭到拒絕。請將 SSP 更新至最新版本。
+info.gcsakura.servererror,Ghost Captor Sakura 無法處理此次登錄。請稍後再試。
 
 info.archivepassword.first,此壓縮檔/NAR 受密碼保護。\n請輸入密碼。
 info.archivepassword.retry,密碼錯誤。\n請輸入正確的密碼。
@@ -104,6 +111,8 @@ resource.setting.sstp.close,對話方塊消失時關閉,保留,設定關閉計�
 resource.setting.update,與其他用戶端相容,嚴格 (SSP 預設),復原模式 (檢查所有檔案)
 resource.aboutghost.select,人格資訊...,外殼資訊...,對話方塊資訊...
 resource.explorer.select,人格,外殼,對話方塊,線上新聞,外掛程式
+resource.explorer.prevboot,上次執行
+resource.explorer.nonfavorite,非我的最愛
 
 resource.setting.ghostcloseduration,人格關閉前的時間
 resource.setting.title,SSP：設定
